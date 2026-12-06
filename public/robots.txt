@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anuragjawre45-lab.github.io/wedev-studio/sitemap.xml
+Sitemap: https://wedevhq.github.io/sitemap.xml
