@@ -1,0 +1,685 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   weDev Studio — v6 design system (DESIGN-GLASS.md §11)
+   Matched to reflect.app: near-black violet base (#030014), one violet family
+   (#7C5CFF / #A493FF), white text (#F4F0FF), Inter Tight display + Inter body,
+   centred composition, hairline sections, 16px glass, an eclipse portal glow.
+   --------------------------------------------------------------------------- */
+
+/* Site tokens: Nudge edits these root variables, the theme reads them. */
+:root {
+  --site-bg: #030014;
+  --site-fg: #f4f0ff;
+  --site-accent: #a493ff;
+  --site-muted: #9ba1b5;
+  --site-border: rgba(164, 147, 255, 0.14);
+  --site-surface: rgba(13, 8, 36, 0.55);
+  --site-font: "Inter", ui-sans-serif, sans-serif;
+  --site-radius: 16px;
+  --site-space: 1;
+  --site-type: 1;
+}
+
+@theme {
+  --color-ink-900: var(--site-bg, #030014);
+  --color-ink-800: #0d0824;
+  --color-violet: #7c5cff;
+  --color-lilac: var(--site-accent, #a493ff);
+  --color-paper: var(--site-fg, #f4f0ff);
+  --color-muted: var(--site-muted, #9ba1b5);
+  --color-danger: #ff6b81;
+
+  --font-display: "Inter Tight", "Inter", ui-sans-serif, sans-serif;
+  --font-body: var(--site-font, "Inter", ui-sans-serif, sans-serif);
+  --font-accent: "Inter Tight", "Inter", ui-sans-serif, sans-serif;
+
+  --radius-glass: var(--site-radius, 16px);
+}
+
+@layer components {
+  .site-pad {
+    padding-block: calc(3.5rem * var(--site-space, 1));
+  }
+  @media (min-width: 48rem) {
+    .site-pad {
+      padding-block: calc(5rem * var(--site-space, 1));
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body::-webkit-scrollbar {
+  width: 11px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: rgba(124, 92, 255, 0.55);
+  border-radius: 999px;
+}
+
+body::-webkit-scrollbar-thumb:hover {
+  background: rgba(164, 147, 255, 0.75);
+}
+
+body::-webkit-scrollbar-track {
+  background: var(--color-ink-900);
+}
+
+/* clip, not hidden: `hidden` on html turns the body into a scroll container
+   and breaks position:sticky on the header. */
+html,
+body {
+  overflow-x: clip;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ink-900);
+    color: var(--color-paper);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: calc(clamp(2.75rem, 6vw, 4.5rem) * var(--site-type, 1));
+    font-weight: 500;
+  }
+
+  h1 em,
+  h2 em {
+    font-style: normal;
+    font-weight: 500;
+    color: var(--color-lilac);
+  }
+
+  h2 {
+    font-size: calc(clamp(1.6rem, 3.5vw, 2.25rem) * var(--site-type, 1));
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  h3 {
+    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  p {
+    max-width: 62ch;
+  }
+}
+
+/* --- colour architecture ---------------------------------------------------
+   reflect.app is near-black with a single violet light source. One radial
+   bloom behind the hero, a fainter one low on the page, a starfield, and a
+   soft violet beam from the top. No grid, no multi-colour fog. */
+.field {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(70rem 46rem at 50% -12%, rgba(124, 92, 255, 0.28), transparent 64%),
+    radial-gradient(52rem 40rem at 88% 108%, rgba(124, 92, 255, 0.14), transparent 62%),
+    radial-gradient(40rem 30rem at 6% 64%, rgba(164, 147, 255, 0.08), transparent 66%),
+    var(--color-ink-900);
+}
+
+/* starfield — hand-placed points, two depths, no tiling seam */
+.field::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    140px 90px rgba(244, 240, 255, 0.5), 320px 200px rgba(244, 240, 255, 0.3),
+    520px 70px rgba(164, 147, 255, 0.55), 700px 260px rgba(244, 240, 255, 0.28),
+    880px 120px rgba(244, 240, 255, 0.45), 1060px 320px rgba(164, 147, 255, 0.4),
+    1240px 60px rgba(244, 240, 255, 0.35), 1420px 220px rgba(244, 240, 255, 0.5),
+    200px 420px rgba(164, 147, 255, 0.3), 460px 520px rgba(244, 240, 255, 0.35),
+    640px 400px rgba(244, 240, 255, 0.25), 980px 540px rgba(164, 147, 255, 0.4),
+    1180px 460px rgba(244, 240, 255, 0.3), 1380px 600px rgba(244, 240, 255, 0.4),
+    90px 660px rgba(244, 240, 255, 0.3), 360px 760px rgba(164, 147, 255, 0.35),
+    760px 720px rgba(244, 240, 255, 0.28), 1100px 800px rgba(244, 240, 255, 0.35),
+    1320px 740px rgba(164, 147, 255, 0.3), 1500px 880px rgba(244, 240, 255, 0.3);
+}
+
+/* a soft violet beam falling from the top centre, the way reflect lights its
+   feature sections — static, cheap, and it gives the glass something to bite */
+.field::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  left: 50%;
+  width: 60rem;
+  height: 70%;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 60% at 50% 0%, rgba(124, 92, 255, 0.16), transparent 72%);
+  pointer-events: none;
+}
+
+/* pointer spotlight — desktop only, violet, the only cursor-following light */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    26rem 26rem at var(--px, 50%) var(--py, 15%),
+    rgba(124, 92, 255, 0.1),
+    transparent 62%
+  );
+}
+
+/* one violet zone for the whole page — reflect does not colour-fog sections */
+[data-zone] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-zone]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    155deg,
+    rgba(var(--z), 0.1) 0%,
+    rgba(var(--z), 0.03) 26%,
+    transparent 92%
+  );
+}
+
+[data-zone]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(var(--z, 124, 92, 255), 0.5), transparent 70%);
+}
+
+.z-violet {
+  --z: 124, 92, 255;
+}
+
+/* flat vector darkness reads generated; grain reads made */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* --- glass -----------------------------------------------------------------
+   reflect's glass is dark and quiet: a faint lilac rim, a soft top highlight,
+   16px corners. The blur is decoration; content stays readable without it. */
+.glass {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)) rgba(13, 8, 36, 0.55);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--site-border, rgba(164, 147, 255, 0.14));
+  border-radius: var(--radius-glass);
+  box-shadow:
+    0 24px 60px -28px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    inset 0 0 28px rgba(164, 147, 255, 0.05);
+}
+
+.glass-strong {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03)) rgba(13, 8, 36, 0.66);
+  border-color: rgba(164, 147, 255, 0.24);
+}
+
+/* These rules are unlayered, so they beat Tailwind's layered utilities —
+   `glass absolute` alone silently stays in flow. This is the opt-out. */
+.glass-absolute {
+  position: absolute;
+}
+
+.glass-edge {
+  border-left: 1px solid rgba(164, 147, 255, 0.3);
+}
+
+.glass-bar {
+  background: rgba(3, 0, 20, 0.62);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+.glass-chip {
+  background: rgba(164, 147, 255, 0.08);
+  border: 1px solid rgba(164, 147, 255, 0.22);
+  border-radius: 999px;
+  box-shadow: inset 0 0 12px rgba(164, 143, 255, 0.12);
+}
+
+/* cards you can act on lift; the lift is the affordance, not decoration */
+.card-lift {
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-5px);
+  border-color: rgba(164, 147, 255, 0.45);
+  box-shadow:
+    0 32px 70px -28px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass-strong {
+    background: var(--color-ink-800);
+    border-color: rgba(164, 147, 255, 0.2);
+  }
+  .glass-bar {
+    background: rgba(3, 0, 20, 0.95);
+  }
+}
+
+/* specular streak that follows the pointer across a tilting card */
+.specular {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.18),
+    transparent 65%
+  );
+  transition: opacity 0.3s ease;
+}
+
+[data-tilt]:hover .specular {
+  opacity: 1;
+}
+
+/* --- eclipse portal (hero) -------------------------------------------------
+   reflect's signature: a dark disc with a white-hot violet rim, concentric
+   orbital rings and a horizontal lens flare, rising behind the product window.
+   Pure CSS, one slow pulse, static under reduced-motion. */
+.portal {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(560px, 82vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.portal-disc {
+  position: absolute;
+  inset: 20%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #0a0620 0%, #030014 70%);
+  box-shadow:
+    0 0 0 1px rgba(164, 147, 255, 0.4),
+    0 0 26px 3px rgba(164, 147, 255, 0.5),
+    0 0 90px 16px rgba(124, 92, 255, 0.42),
+    0 0 200px 50px rgba(124, 92, 255, 0.2),
+    inset 0 0 70px 24px rgba(3, 0, 20, 0.92);
+}
+
+/* the white-hot arc on the rim, brightest at the top like a rising eclipse */
+.portal-disc::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 200deg,
+    transparent 0deg,
+    rgba(244, 240, 255, 0.95) 45deg,
+    rgba(164, 147, 255, 0.7) 95deg,
+    transparent 160deg,
+    transparent 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+}
+
+.portal-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(164, 147, 255, 0.14);
+}
+
+.portal-ring-1 {
+  inset: 10%;
+}
+
+.portal-ring-2 {
+  inset: 0%;
+  border-color: rgba(164, 147, 255, 0.08);
+}
+
+.portal-flare {
+  position: absolute;
+  top: 50%;
+  left: -28%;
+  right: -28%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(164, 147, 255, 0.55) 30%,
+    rgba(244, 240, 255, 0.9) 50%,
+    rgba(164, 147, 255, 0.55) 70%,
+    transparent
+  );
+}
+
+.portal-flare::after {
+  content: "";
+  position: absolute;
+  inset: -7px 0;
+  background: linear-gradient(90deg, transparent, rgba(124, 92, 255, 0.28) 50%, transparent);
+  filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portal-disc {
+    animation: portal-pulse 7s ease-in-out infinite;
+  }
+}
+
+@keyframes portal-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(164, 147, 255, 0.4),
+      0 0 26px 3px rgba(164, 147, 255, 0.5),
+      0 0 90px 16px rgba(124, 92, 255, 0.42),
+      0 0 200px 50px rgba(124, 92, 255, 0.2),
+      inset 0 0 70px 24px rgba(3, 0, 20, 0.92);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(164, 147, 255, 0.55),
+      0 0 36px 5px rgba(164, 147, 255, 0.65),
+      0 0 120px 24px rgba(124, 92, 255, 0.5),
+      0 0 240px 64px rgba(124, 92, 255, 0.26),
+      inset 0 0 70px 24px rgba(3, 0, 20, 0.92);
+  }
+}
+
+/* --- custom cursor (desktop only, .cursor-host is set by JS) ---------------- */
+.cursor-host,
+.cursor-host a,
+.cursor-host button,
+.cursor-host [role="slider"] {
+  cursor: none;
+}
+
+.cursor-host .compare input[type="range"] {
+  cursor: none;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  will-change: transform;
+  opacity: 0;
+}
+
+.cursor-dot {
+  width: 7px;
+  height: 7px;
+  background: #fff;
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  transition:
+    width 0.25s ease,
+    height 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.cursor-ring.is-magnet {
+  width: 56px;
+  height: 56px;
+  border-color: var(--color-lilac);
+}
+
+/* --- scroll progress, painted along the bottom of the floating nav pill ----- */
+.progress {
+  position: absolute;
+  bottom: 1px;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-lilac), var(--color-violet));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lilac);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 70;
+  background: var(--color-violet);
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  border-radius: 0 0 8px 0;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+}
+
+/* --- type roles ----------------------------------------------------------- */
+.kicker {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-lilac);
+}
+
+.money {
+  font-variant-numeric: tabular-nums;
+}
+
+.measure {
+  max-width: 62ch;
+}
+
+/* --- marquee -------------------------------------------------------------- */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+/* --- line-mask hero reveal ------------------------------------------------ */
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+
+.reveal-line > span {
+  display: block;
+}
+
+/* --- before/after slider -------------------------------------------------- */
+.compare {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.compare input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.compare input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 1px;
+  height: 100%;
+}
+
+.compare input[type="range"]::-moz-range-thumb {
+  width: 1px;
+  border: 0;
+  background: transparent;
+}
+
+.compare-after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--split, 50%));
+}
+
+.compare-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  width: 2px;
+  background: var(--color-violet);
+  transform: translateX(-1px);
+  pointer-events: none;
+}
+
+/* --- pinned process rail -------------------------------------------------- */
+.rail.is-live .rail-step {
+  opacity: 0.4;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.rail.is-live .rail-step.is-active {
+  opacity: 1;
+  transform: translateX(8px);
+}
+
+/* --- phone-frame preview -------------------------------------------------- */
+.phone {
+  width: 391px;
+  aspect-ratio: 391 / 800;
+  border-radius: 44px;
+  border: 1px solid rgba(164, 147, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 8px;
+  box-shadow:
+    0 30px 70px -30px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.phone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 36px;
+  overflow: hidden;
+  background: var(--color-ink-900);
+  position: relative;
+}
+
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+}
+
+/* blur is the expensive part on a low-end Android, not the content */
+@media (max-width: 768px) {
+  .glass {
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+  }
+  .spotlight {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

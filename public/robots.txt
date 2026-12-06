@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# placeholder origin — replace with the real domain before go-live
+Sitemap: https://wedev-studio.example/sitemap.xml

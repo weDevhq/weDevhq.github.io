@@ -1,0 +1,136 @@
+/* Home page extras — things Tailwind can't say. Tokens come from index.css. */
+
+/* --- hero type — reflect.app: centred, 72px, weight 500, geometric --------- */
+.hero-title {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.hero-title em {
+  text-shadow: 0 0 40px rgba(164, 147, 255, 0.5);
+}
+
+/* --- slow specular sweep across the ladder card --------------------------- */
+.ladder-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ladder-sweep::before {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: -60%;
+  width: 34%;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.13), transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ladder-sweep::before {
+    animation: ladder-sweep 7s ease-in-out infinite;
+  }
+}
+
+@keyframes ladder-sweep {
+  0% {
+    left: -60%;
+  }
+  55% {
+    left: 130%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+/* --- live jobs dot --------------------------------------------------------- */
+.live-dot {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--color-lilac);
+  box-shadow: 0 0 12px rgba(164, 147, 255, 0.8);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot {
+    animation: live-pulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* --- process rail: sticky list + scrubbed progress line --------------------- */
+.rail-progress {
+  display: none;
+  position: absolute;
+  left: -1.25rem;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  width: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+@media (min-width: 768px) {
+  .rail-progress {
+    display: block;
+  }
+}
+
+.rail-progress-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--color-lilac), var(--color-violet));
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail-progress-fill {
+    transform: scaleY(1);
+  }
+}
+
+/* the sticky label list lights alongside its panel */
+.rail.is-live .rail-label {
+  opacity: 0.4;
+  transition:
+    opacity 0.45s ease,
+    transform 0.45s ease;
+}
+
+.rail.is-live .rail-label.is-active {
+  opacity: 1;
+  transform: translateX(8px);
+}
+
+/* --- approval gate ---------------------------------------------------------- */
+.gate-svg text {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gate-packet {
+    display: none;
+  }
+}

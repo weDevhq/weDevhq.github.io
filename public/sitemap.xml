@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- placeholder origin https://wedev-studio.example — boss replace with real domain before go-live -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://wedev-studio.example/</loc></url>
+  <url><loc>https://wedev-studio.example/services</loc></url>
+  <url><loc>https://wedev-studio.example/work</loc></url>
+  <url><loc>https://wedev-studio.example/careers</loc></url>
+  <url><loc>https://wedev-studio.example/about</loc></url>
+  <url><loc>https://wedev-studio.example/contact</loc></url>
+  <url><loc>https://wedev-studio.example/privacy</loc></url>
+</urlset>

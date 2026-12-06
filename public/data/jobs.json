@@ -1,0 +1,58 @@
+[
+  {
+    "id": 13,
+    "slug": "react-frontend-developer",
+    "title": "React + TypeScript Developer",
+    "team": "Engineering",
+    "type": "Full-time, remote",
+    "location": "India (Pune/Indore preferred)",
+    "salary_band": "₹25,000–45,000/mo",
+    "about": "You'll build the React + TypeScript pages of client sites — Vite, Tailwind, GSAP scroll animations. The final offer depends on the skill round and Anurag's approval.",
+    "responsibilities": "Component and page development\nResponsive layouts (375px first)\nGSAP + ScrollTrigger motion\nVerify your own builds and previews",
+    "requirements": "Real experience with React 18 + TypeScript in strict mode\nProduction pages built with Tailwind\nMobile-first discipline, accessibility basics\nPortfolio or GitHub links (your own work, not copies)",
+    "open": true,
+    "created_at": "2026-11-05T16:30:51.307Z"
+  },
+  {
+    "id": 14,
+    "slug": "wordpress-developer",
+    "title": "WordPress Developer",
+    "team": "Engineering",
+    "type": "Contract",
+    "location": "Remote",
+    "salary_band": "₹18,000–30,000/mo",
+    "about": "Small business sites: theme setup, page builders, speed fixes, rescue jobs. The final offer depends on the skill round and Anurag's approval.",
+    "responsibilities": "New WordPress site setup\nSpeed and security fixes on existing sites\nForm and WhatsApp integration\nClient handoff docs",
+    "requirements": "Work with WordPress themes and child themes\nPage builder experience (Elementor/Gutenberg)\nBasic PHP and hosting panel upkeep\n2-3 live sites to show",
+    "open": true,
+    "created_at": "2026-11-05T16:30:51.307Z"
+  },
+  {
+    "id": 15,
+    "slug": "client-success-officer",
+    "title": "Client Success & Sales",
+    "team": "Growth",
+    "type": "Full-time",
+    "location": "Indore/Pune (field)",
+    "salary_band": "₹15,000/mo + incentive",
+    "about": "Meet Indian business owners in person, run demos, follow up on WhatsApp, renew care plans. The final offer depends on the skill round and Anurag's approval.",
+    "responsibilities": "Visit local businesses and follow up on WhatsApp\nWalk owners through demo links on a call\nEnter requirement notes into the server/CRM\nChase care plan renewals",
+    "requirements": "Confident Hindi and English communication, comfort with field sales\nEase talking to small-business owners\nBasic Google Sheets/Docs\nOwn two-wheeler is a plus (preferred, not required)",
+    "open": true,
+    "created_at": "2026-11-05T16:30:51.307Z"
+  },
+  {
+    "id": 16,
+    "slug": "video-editor",
+    "title": "Reels & Film Editor",
+    "team": "Content",
+    "type": "Part-time",
+    "location": "Remote",
+    "salary_band": "₹12,000–20,000/mo",
+    "about": "Client reels, product videos, studio demo videos — short format for Indian social feeds. The final offer depends on the skill round and Anurag's approval.",
+    "responsibilities": "Reel/short editing (9:16)\nSubtitles + clean cuts\n2-3 variants per project\nOrganized archive of assets",
+    "requirements": "Mastery of one of Premiere/DaVinci/CapCut\n3-5 reels you edited yourself\nSound design basics\nWeekly delivery discipline",
+    "open": true,
+    "created_at": "2026-11-05T16:30:51.307Z"
+  }
+]
